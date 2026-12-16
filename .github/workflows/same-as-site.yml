@@ -1,0 +1,23 @@
+# check.sh must be byte-identical to the script hackmyip.com serves (its one source lives in the site repo).
+# Until the site serves it (404), the job only reports that and passes.
+name: Same as hackmyip.com/check.sh
+on:
+  push:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with the served script
+        run: |
+          code=$(curl -s -o served.sh -w '%{http_code}' --proto '=https' https://hackmyip.com/check.sh)
+          if [ "$code" = "404" ]; then echo "hackmyip.com/check.sh is not live yet (404): nothing to compare."; exit 0; fi
+          if [ "$code" != "200" ]; then echo "hackmyip.com/check.sh answered HTTP $code"; exit 1; fi
+          if cmp -s served.sh check.sh; then echo "check.sh is identical to https://hackmyip.com/check.sh"; else echo "check.sh differs from https://hackmyip.com/check.sh"; diff served.sh check.sh || true; exit 1; fi
+      - name: Shell syntax
+        run: sh -n check.sh

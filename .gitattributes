@@ -1,0 +1,2 @@
+* text=auto eol=lf
+check.sh text eol=lf
