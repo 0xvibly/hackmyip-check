@@ -1,8 +1,8 @@
 #!/bin/sh
 # hackmyip check: is my IP clean? Network type, blocklists and a CGNAT hint for your own connection.
 #
-#   Run it:        curl -sL hackmyip.com/check | sh
-#   Read it first: curl -sL hackmyip.com/check.sh   (or open https://hackmyip.com/check)
+#   Run it:        curl -fsSL https://hackmyip.com/check | sh
+#   Read it first: curl -fsSL https://hackmyip.com/check.sh   (or open https://hackmyip.com/check)
 #   Source (MIT):  https://github.com/0xvibly/hackmyip-check
 #
 # What it does: one HTTPS request to hackmyip.com/api/purity (your public IP is the only thing it learns),

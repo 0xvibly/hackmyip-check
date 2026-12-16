@@ -3,7 +3,7 @@
 Is my IP clean? One line in your terminal:
 
 ```sh
-curl -sL hackmyip.com/check | sh
+curl -fsSL https://hackmyip.com/check | sh
 ```
 
 It prints your public IP, its network, whether the address is on a spam or abuse blocklist and a CGNAT hint, then a report link you can share. Works on macOS, Linux and WSL. No root, nothing installed, nothing written to disk.
@@ -50,7 +50,7 @@ Not checked: whether a particular AI, streaming or payment site lets you in.
 
 The report at `hackmyip.com/r/<id>` keeps a masked address (the last part hidden), the network and the result for 30 days, then it is deleted.
 
-Read the script before you run it: [`check.sh`](check.sh), or `curl -sL hackmyip.com/check.sh`. This file is the exact script hackmyip.com serves; a daily check in this repo fails if the two ever differ.
+Read the script before you run it: [`check.sh`](check.sh), or `curl -fsSL https://hackmyip.com/check.sh`. This file is the exact script hackmyip.com serves; a daily check in this repo fails if the two ever differ.
 
 ## More
 

@@ -21,3 +21,7 @@ jobs:
           if cmp -s served.sh check.sh; then echo "check.sh is identical to https://hackmyip.com/check.sh"; else echo "check.sh differs from https://hackmyip.com/check.sh"; diff served.sh check.sh || true; exit 1; fi
       - name: Shell syntax
         run: sh -n check.sh
+      - name: README one-liner is HTTPS and stops on HTTP errors
+        run: |
+          grep -qF "curl -fsSL https://hackmyip.com/check | sh" README.md || { echo "README must show: curl -fsSL https://hackmyip.com/check | sh"; exit 1; }
+          if grep -nE "curl +-[a-zA-Z]* +hackmyip.com" README.md; then echo "plain-HTTP curl of hackmyip.com in README"; exit 1; fi
