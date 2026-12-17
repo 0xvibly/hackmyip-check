@@ -26,7 +26,7 @@ A real run on 16 December 2026 (against the staging site; the IP is masked here)
 | CGNAT       Not visible from outside:                   |
 |             hackmyip.com/cgnat                          |
 +---------------------------------------------------------+
-Report (30 days): https://hackmyip.com/r/FpWuWa9pgZ
+Report (30 days): https://hackmyip.com/r/<your-report-id>
 How each line is made: https://hackmyip.com/ip-purity#how
 ```
 
