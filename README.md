@@ -22,7 +22,7 @@ A real run on 16 December 2026 (against the staging site; the IP is masked here)
 | Network     ISP (home or office line)                   |
 | Purity      Clean: an ISP network, on none of 8         |
 |             blocklists                                  |
-| Blocklists  none of 8 lists                             |
+| Blocklists  none of 7 lists                             |
 | CGNAT       Not visible from outside:                   |
 |             hackmyip.com/cgnat                          |
 +---------------------------------------------------------+
